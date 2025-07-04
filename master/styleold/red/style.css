@@ -1,0 +1,100 @@
+
+#header 
+{
+	width:100%;
+	background:url(headerbggreen.png) top repeat-x;
+	height:130px; border:0px solid #000000;
+}
+
+.lefttop
+{
+	background:url(leftbgtopgreen.png) bottom  no-repeat; 
+	border:0px solid #000;
+	height:44px;
+	width:260px;
+ }
+.leftmid
+{
+	background:url(leftbgmidgreen.png) bottom  repeat-y; 
+	border:0px solid #000;
+	min-height:400px;
+	width:240px;
+	padding:10px ;
+}
+.leftbot
+{
+	background:url(leftbgbotgreen.png) top  no-repeat; 
+	border:0px solid #000; 
+	height:20px;
+	width:260px;
+ }
+
+.righttoplarge
+{
+	background:url(rightbgtopgreen.png) bottom  no-repeat; 
+	border:0px solid #000;
+	height:44px;
+	width:695px; padding-left:20px; color:#FFFFFF; padding-bottom:5px;  
+}
+.rightmid
+{
+	background:url(rightbgmidgreen.png) bottom  repeat-y; 
+	border:0px solid #000;
+	
+	width:695px;
+	padding:10px ; 
+ }
+.rightbot
+{
+	background:url(rightbgbotgreen.png) top  no-repeat; 
+	border:0px solid #000;
+	height:20px;
+	width:715px; 
+}
+
+
+
+
+
+
+
+
+
+.top-border {
+    background: url("border.jpg") repeat-x scroll left top transparent;
+}
+
+.holder-circle {
+    background: url("slider-circle.png") no-repeat scroll 0 0 transparent;
+}
+
+div.anythingSlider .anythingControls ul a {
+    background-image: url("slider-pointer.png")!important;
+}
+
+.img-post-red {
+    background: url("img-post-red.png") no-repeat scroll 0 0 transparent;
+
+}
+
+.twitter-holder {
+    background: url("twitter-holder.jpg") repeat-x scroll 0 0 transparent;
+}
+
+.twitter-dialog .bird {
+    background: url("footer_twitter.png") no-repeat scroll 0 0 transparent;
+
+}
+
+.twitter-dialog-td-p, .twitter-dialog-td-p a {
+    color: #82392B;
+    text-shadow: 1px 1px #C45440;
+}
+
+.twitter-dialog-td-p a:hover {
+    color:#672d22;
+}
+
+.blog-meta-border {
+    background: url("border.jpg") repeat-x scroll 0 0 transparent;
+}
