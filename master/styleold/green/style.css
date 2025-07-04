@@ -1,0 +1,139 @@
+#header 
+{
+	width:100%;
+	background:url(headerbg.png) top repeat-x;
+	height:130px; border:0px solid #000000;
+}
+
+.lefttop
+{
+	background:url(leftbgtop.png) bottom  no-repeat; 
+	border:0px solid #000;
+	height:44px;
+	width:260px;
+ }
+.leftmid
+{
+	background:url(leftbgmid.png) bottom  repeat-y; 
+	border:0px solid #000;
+	min-height:400px;
+	width:240px;
+	padding:10px ;
+}
+.leftbot
+{
+	background:url(leftbgbot.png) top  no-repeat; 
+	border:0px solid #000; 
+	height:20px;
+	width:260px;
+ }
+
+.righttoplarge
+{
+	background:url(rightbgtop.png) bottom  no-repeat; 
+	border:0px solid #000;
+	height:44px;
+	width:695px; padding-left:20px; color:#FFFFFF; padding-bottom:5px;  
+}
+.rightmid
+{
+	background:url(rightbgmid.png) bottom  repeat-y; 
+	border:0px solid #000;
+	
+	width:695px;
+	padding:10px ; 
+ }
+.rightbot
+{
+	background:url(rightbgbot.png) top  no-repeat; 
+	border:0px solid #000;
+	height:20px;
+	width:715px; 
+}
+
+.addon {
+    background-color: #383f6e ;
+    background-image: url("bg-button.png");
+    background-position: center top;
+    background-repeat: repeat-x;
+    border-color: #4e5a72;
+    border-radius: 8px 8px 8px 8px;
+    border-style: solid;
+    border-width: 1px;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: normal;
+    padding: 4px 12px; 
+	width:300px; 
+	height:75px;
+    text-decoration: none; 
+}
+.addon:hover {
+    background-color: #996633;
+    background-image: url("bg-button.png");
+    background-position: center top;
+    background-repeat: repeat-x;
+    border-color: #CCCCCC;
+    border-radius: 8px 8px 8px 8px;
+    border-style: solid;
+    border-width: 1px;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: normal;
+	width:300px;
+	height:75px;
+    padding: 4px 12px; 
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.top-border {
+    background: url("border.jpg") repeat-x scroll left top transparent;
+}
+
+.holder-circle {
+    background: url("slider-circle.png") no-repeat scroll 0 0 transparent;
+}
+
+div.anythingSlider .anythingControls ul a {
+    background-image: url("slider-pointer.png")!important;
+}
+
+.img-post-red {
+    background: url("img-post-red.png") no-repeat scroll 0 0 transparent;
+
+}
+
+.twitter-holder {
+    background: url("twitter-holder.jpg") repeat-x scroll 0 0 transparent;
+}
+
+.twitter-dialog .bird {
+    background: url("footer_twitter.png") no-repeat scroll 0 0 transparent;
+
+}
+
+.twitter-dialog-td-p, .twitter-dialog-td-p a {
+    color: #57733c;
+    text-shadow: 1px 1px #a5d47b;
+}
+
+.twitter-dialog-td-p a:hover {
+    color:#465b31;
+}
+
+.blog-meta-border {
+    background: url("border.jpg") repeat-x scroll 0 0 transparent;
+}

@@ -1,0 +1,114 @@
+<?php
+session_start();
+//  $con=mysqli_connect("localhost","root","");    #$
+// $sql=mysqli_select_db("cms");
+include("header.php");
+if(isset($_GET['action'])&&($_GET['action']=="submit"))
+{
+  $did =$_GET['typeid'];
+  $sql=mysqli_query($dbcnx,"select status from medicinetypeinfo where typeid='$did'")or die("select error".mysqli_error());
+  $result=mysqli_fetch_array($sql,MYSQLI_ASSOC);
+  $result1=$result['status'];
+   if($result1=='Active')
+  {
+  $delsql="update medicinetypeinfo set status='Inactive' where typeid='$did'";
+  $delquery=mysqli_query($dbcnx,$delsql) or die("Medicine TYpe Information Update Error".mysqli_error());
+  }
+  else 
+  {
+  $delsql="update medicinetypeinfo set status='Active'  where typeid='$did'";
+  $delquery=mysqli_query($dbcnx,$delsql) or die("Medicine Type Information Update Error".mysqli_error());
+  }
+  }
+?>     
+<?php include("menu.php");?> 
+<div id="centrecontent">
+<div class="maincontent">
+<table width="100%" border="0" cellpadding="0" cellspacing="5">
+       <tr>
+   
+		     
+   
+    <td width="84%" align="left" valign="top">
+	<div><a href="main.php">Home >></a><a href="configuration.php" style="text-decoration:none">Configuration</a>>>Manage Medicinetype Details</div>
+	<div align="right"><img src="images/medicinetype.png" /><a href="addmedicinetype.php" style="text-decoration:none">Add New</a></div>
+	<form name="" action="#" method="post">
+
+<fieldset><legend><b>Manage Medicinetype Details</b></legend>
+      
+      
+	  <table width="100%"  cellpadding="0" cellspacing="0" border="0" align="center">
+              <tr class="headtr">
+			   <td width="25%" class='heading1'>&nbsp;<b>Medicine Type</b></td>
+			     <td width="25%" class='heading1'>&nbsp;<b>Created Date</b></td>
+				   <td width="25%" class='heading1'>&nbsp;<b>Modified Date</b></td>
+				     <td width="15%" class='heading1'>&nbsp;<b>Status</b></td>
+					 <td width="10%" class='heading1'>&nbsp;<b>Manage</b></td>
+              
+              </tr>
+        	
+            
+          </table>
+		  <table width="100%" border="0" cellpadding="0" cellspacing="5">
+                  <?php
+				 				 
+    
+     if(isset($_POST['name']))
+    $names = explode(" ", $_POST['name']);
+	$query1="SELECT *
+FROM medicinetypeinfo
+";
+    $result=mysqli_query($dbcnx,$query1)or die("Select error".mysqli_error());
+    $tbl_name="medicinetypeinfo";    
+    $targetpage = "managemedicinetype.php";     //your file name  (the name of this file)
+                      //how many items to show per page
+      include('pagefunction.php');
+	 $check=mysqli_num_rows($result);
+						if($check==0)
+						{
+						$Msg="No Records Found!";
+		                echo "<div>". $Msg ."</div>";
+		                 }else{						
+      
+							while($row=mysqli_fetch_array($result,MYSQLI_ASSOC))
+							  {   
+							     
+							      $typeid=($row['typeid']);
+								  $medicinetype=($row['medicinetype']);
+								   $createddate=($row['createddate']);
+								  $modifieddate=($row['modifieddate']);
+								  $status=($row['status']);
+								 				 
+								 
+								 
+								
+								 				  
+								  echo "  <div><table width='100%' border='0'   align='center' cellpadding='0' cellspacing='0' style='border-left:1px solid #dddddd;border-right:1px solid #dddddd' >
+								          <tr class='headinnertr'>
+										   <td class='headinnerpad' width='25%'>$medicinetype</td>
+										    <td class='headinnerpad' width='25%'>$createddate</td>
+											 <td class='headinnerpad' width='25%'>$modifieddate</td>
+											 <td class='headinnerpad' width='15%'><a href=\"managemedicinetype.php?action=submit&typeid=$typeid\" style='text-decoration:none'>$status</a></td>
+											 <td class='headinnerpad' width='10%'><a href=\"editmedicinetype.php?typeid=$typeid\" style='text-decoration:none'><img src='images/1349441595_document_edit.png' height='18' width='18'></a></td>
+										 						 	
+										
+								</tr> </table></div>";
+										
+						
+						}
+					}
+				?>
+ 
+ 
+        	
+     
+		<?=$pagination ?> 
+       
+         
+        </table>
+      </fieldset><center> <?php if($emsg!='') echo $emsg; ?></center> </form></td>
+  </tr>
+</table>
+</div>
+</div>
+</body>

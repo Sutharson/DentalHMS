@@ -1,0 +1,582 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title>Teeth Chart</title>
+<link href="Styles/style_circle10.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="Scripts/jquery.min.js"></script>
+<style type="text/css">
+    
+    legend
+    {
+	    font-size: 17px;
+    }
+
+    fieldset 
+    {
+	    border: 0; float:left; width:100%;
+    }
+
+    .checklist 
+    {
+	    list-style: none;
+	    margin: 0;
+	    padding: 0;
+    }
+
+    .checklist li 
+    {
+	    float: left; padding-top:2px;
+	    margin-right:4px;
+	    background:url(images/i/checkboxbg.gif) no-repeat 0 0;
+	    width: 54px;
+	    height: 85px;
+	    position: relative; 
+	    font: normal 11px/1.3 "Lucida Grande","Lucida","Arial",Sans-serif; 
+    }
+
+    .checklist li.selected 
+    {
+	    background-position: -54px 0;
+    }
+
+    .checklist li.selected .checkbox-select 
+    {
+	    display: none;
+    }
+
+    .checkbox-select 
+    {
+	    display: block;
+	    float: left;
+	    position: absolute;
+	    top: 57px;
+	    left: 7px;
+	    width: 45px;
+	    height: 23px;
+	    background: url(images/i/select.gif) no-repeat 0 0;
+	    text-indent: -9999px;
+    }
+
+    .checklist li input 
+    {
+	    display: none;	
+    }
+
+    a.checkbox-deselect 
+    {
+	    display: none;
+	    color: white;
+	    font-weight: normal  ;
+	    text-decoration: none;
+	    position: absolute;
+	    top: 56px;
+	    right: 4px;
+    }
+
+    .checklist li.selected a.checkbox-deselect 
+    {
+	    display: block;
+    }
+
+    .checklist li label 
+    {
+	    display: block;
+	    text-align: center;
+	    padding: 2px; 
+    }
+</style>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+    /* see if anything is previously checked and reflect that in the view*/
+    $(".checklist input:checked").parent().addClass("selected");
+
+    /* handle the user selections */
+    $(".checklist .checkbox-select").click(
+    function (event) {
+    event.preventDefault();
+    $(this).parent().addClass("selected");
+    $(this).parent().find(":checkbox").attr("checked", "checked"); } );
+
+    $(".checklist .checkbox-deselect").click(
+    function (event) {
+    event.preventDefault();
+    $(this).parent().removeClass("selected");
+    $(this).parent().find(":checkbox").removeAttr("checked"); }); });
+
+    $(function () {
+        $('#btn_save').click(function () {
+            var val = [], fullval = "";
+            $(':checkbox:checked').each(function (i) {
+                val[i] = $(this).val();
+                fullval = (fullval + "-" + val[i]);
+            });
+            if (fullval != "") {
+                window.opener.GetChildValue(fullval);
+                window.close();
+            }
+            else {
+                fullval = "No Record";
+                window.opener.GetChildValue(fullval);
+                window.close();
+            }
+        });
+    });
+
+    $(function () {
+        $('#btn_cancel').click(function () {
+            var fullval = "No Record";
+            window.opener.GetChildValue(fullval);
+            window.close();
+        });
+    });
+	
+</script>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <table width="100%" border="0" cellpadding="0" cellspacing="5">
+                <tr>                    
+                    <td>
+                        <th><h2>Teeth Chart</h2></th>
+                        <ul class="acc" id="acc" style="width:100%">
+	                        <li>
+		                        <div class="acc-section" style="">
+			                        <div style="padding:10px" class="borderdiv" >			  
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td height = "50px" align = "center" valign = "middle">                                                                                                        
+                                                
+                                                </td>                                                
+                                            </tr>
+                                            <%-- Adult Teeth Chart Start --%>
+
+                                   
+
+                                            <tr>
+                                                <td height="237" align="center" valign="top">
+                                                    <div class="searchbg" align=" center"  style="background:none; padding:5px 2px 5px 2px;"> 
+                                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+                                                            <tr>
+                                                                <td width="45%" align="left" style="padding:3px; border-left:1px solid #CCCCCC ;border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC">
+                                                                    <fieldset>		
+			                                                            <ul class="checklist">
+				                                                            <li>
+					                                                            <input name="chk_01" value="A18" type="checkbox" id="chk_01"/>
+					                                                            <label for="chk_01"> <img src="images/teeth/teeth1.png" title="A18" alt = "A18" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				                                                        
+                                                                            </li>
+                                                                            <li>
+                                                                                <input name="chk_02" value="A17" type="checkbox" id="chk_02"/>
+                                                                                <label for="chk_02"><img src="images/teeth/teeth2.png" title="A17" alt = "A17" /></label>
+                                                                                <a class="checkbox-select" href="#">Select</a>
+                                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_03" value="A16" type="checkbox" id="chk_03" />
+					                                                            <label for="chk_03"><img src="images/teeth/teeth3.png" title="A16" alt = "A16" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_04" value="A15" type="checkbox" id="chk_04"/>
+					                                                            <label for="chk_04"><img src="images/teeth/teeth4.png" title="A15" alt = "A15"/></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_05" value="A14" type="checkbox" id="chk_05"/>
+					                                                            <label for="chk_05"><img src="images/teeth/teeth5.png" title="A14" alt = "A14" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>		
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_06" value="A13" type="checkbox" id="chk_06"/>
+					                                                            <label for="chk_06"><img src="images/teeth/teeth6.png" title="A13" alt = "A13" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_07" value="A12" type="checkbox" id="chk_07"/>
+					                                                            <label for="chk_07"><img src="images/teeth/teeth7.png" title="A12" alt = "A12" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>			
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_08" value="A11" type="checkbox" id="chk_08"/>
+					                                                            <label for="chk_08"><img src="images/teeth/teeth8.png" title="A11" alt = "A11" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+			                                                            </ul>
+                                                                    </fieldset>
+                                                                </td>  
+                                                                <td width="1%" align="left" valign="top" style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC" >A1</td>
+                                                                <td width="1%" align="right" valign="top"  style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;" >A2</td>
+                                                                <td width="45%" align="left"  style="padding:3px; border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC">
+                                                                    <fieldset>		
+			                                                            <ul class="checklist">
+				                                                            <li>
+					                                                            <input name="chk_09" value="A21" type="checkbox" id="chk_09"/>
+					                                                            <label for="chk_09"> <img src="images/teeth/teeth9.png" title="A21" alt = "A21" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_10" value="A22" type="checkbox" id="chk_10"/>
+					                                                            <label for="chk_10"><img src="images/teeth/teeth10.png" title="A22" alt = "A22" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_11" value="A23" type="checkbox" id="chk_11" />
+					                                                            <label for="chk_11"><img src="images/teeth/teeth11.png" title="A23" alt = "A23" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_12" value="A24" type="checkbox" id="chk_12"/>
+					                                                            <label for="chk_12"><img src="images/teeth/teeth12.png" title="A24" alt = "A24"/></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_13" value="A25" type="checkbox" id="chk_13"/>
+					                                                            <label for="chk_13"><img src="images/teeth/teeth13.png" title="A25" alt = "A25" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_14" value="A26" type="checkbox" id="chk_14"/>
+					                                                            <label for="chk_14"><img src="images/teeth/teeth14.png" title="A26" alt = "A26" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_15" value="A27" type="checkbox" id="chk_15"/>
+					                                                            <label for="chk_15"><img src="images/teeth/teeth15.png" title="A27" alt = "A27" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_16" value="A28" type="checkbox" id="chk_16"/>
+					                                                            <label for="chk_16"><img src="images/teeth/teeth16.png" title="A28" alt = "A28" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+			                                                            </ul>			
+		                                                            </fieldset>
+                                                                </td>  
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="left"  style="padding:3px; border-left:1px solid #CCCCCC ;border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC">
+                                                                    <fieldset>
+			                                                            <ul class="checklist">
+				                                                            <li>
+					                                                            <input name="chk_17" value="A48" type="checkbox" id="chk_17"/>
+					                                                            <label for="chk_17"><img src="images/teeth/teeth17.png" title="A48" alt = "A48" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_18" value="A47" type="checkbox" id="chk_18"/>
+					                                                            <label for="chk_18"><img src="images/teeth/teeth18.png" title="A47" alt = "A47"/></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_19" value="A46" type="checkbox" id="chk_19"/>
+					                                                            <label for="chk_19"><img src="images/teeth/teeth19.png" title="A46" alt = "A46" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_20" value="A45" type="checkbox" id="chk_20"/>
+					                                                            <label for="chk_20"><img src="images/teeth/teeth20.png" title="A45" alt = "A45" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_21" value="A44" type="checkbox" id="chk_21"/>
+					                                                            <label for="chk_21"><img src="images/teeth/teeth21.png" title="A44" alt = "A44" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_22" value="A43" type="checkbox" id="chk_22"/>
+					                                                            <label for="chk_22"><img src="images/teeth/teeth22.png" title="A43" alt = "A43" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_23" value="A42" type="checkbox" id="chk_23"/>
+					                                                            <label for="chk_23"><img src="images/teeth/teeth23.png" title="A42" alt = "A42" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_24" value="A41" type="checkbox" id="chk_24"/>
+					                                                            <label for="chk_24"><img src="images/teeth/teeth24.png" title="A41" alt = "A41" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+			                                                            </ul>
+                                                                    </fieldset>
+                                                                </td>
+                                                                <td width="1%" align="left" valign="top" style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC"  >A4</td>
+                                                                <td width="1%" align="right" valign="top" style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;" >A3</td>
+                                                                <td align="left" valign="top"  style="padding:3px;border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC">
+                                                                    <fieldset>
+			                                                            <ul class="checklist">
+				                                                            <li>
+					                                                            <input name="chk_25" value="A31" type="checkbox" id="chk_25"/>
+					                                                            <label for="chk_25"> <img src="images/teeth/teeth25.png" title="A31" alt = "A31" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_26" value="A32" type="checkbox" id="chk_26"/>
+					                                                            <label for="chk_26"><img src="images/teeth/teeth26.png" title="A32" alt = "A32" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_27" value="A33" type="checkbox" id="chk_27" />
+					                                                            <label for="chk_27"><img src="images/teeth/teeth27.png" title="A33" alt = "A33" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li>
+					                                                            <input name="chk_28" value="A34" type="checkbox" id="chk_28"/>
+					                                                            <label for="chk_28"><img src="images/teeth/teeth28.png" title="A34" alt = "A34" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_29" value="A35" type="checkbox" id="chk_29"/>
+					                                                            <label for="chk_29"><img src="images/teeth/teeth29.png" title="A35" alt = "A35" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_30" value="A36" type="checkbox" id="chk_30"/>
+					                                                            <label for="chk_30"><img src="images/teeth/teeth30.png" title="A36" alt = "A36" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_31" value="A37" type="checkbox" id="chk_31"/>
+					                                                            <label for="chk_31"><img src="images/teeth/teeth31.png" title="A37" alt = "A37" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li>
+					                                                            <input name="chk_32" value="A38" type="checkbox" id="chk_32"/>
+					                                                            <label for="chk_32" ><img src="images/teeth/teeth32.png" title="A38" alt = "A38" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                                                                        </ul>
+                                                                    </fieldset>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+                                                </td>
+                                            </tr>  
+
+                                           
+                    
+                                          
+
+                                              <%-- Child Teeth Chart start --%>
+
+                                            <tr>
+                                                <td height="237" align="center" valign="top">
+                                                    <div class="searchbg" align=" center"  style="background:none; padding:5px 2px 5px 2px;"> 
+                                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+                                                            <tr>
+                                                                <td width="47%" align="left"  style="padding:5px 5px 5px 40px ;border-left:1px solid #CCCCCC ;border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC">
+                                                                    <fieldset>
+			                                                            <ul class="checklist">
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_33" value="C15" type="checkbox" id="chk_33"/>
+					                                                            <label for="chk_33"> <img src="images/teeth/childteeth1.png" title="C15" alt = "C15" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_34" value="C14" type="checkbox" id="chk_34"/>
+					                                                            <label for="chk_34"><img src="images/teeth/childteeth2.png" title="C14" alt = "C14" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_35" value="C13" type="checkbox" id="chk_35" />
+					                                                            <label for="chk_35"><img src="images/teeth/childteeth3.png" title="C13" alt = "C13" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_36" value="C12" type="checkbox" id="chk_36"/>
+					                                                            <label for="chk_36"><img src="images/teeth/childteeth4.png" title="C12" alt = "C12" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_37" value="C11" type="checkbox" id="chk_37"/>
+					                                                            <label for="chk_37"><img src="images/teeth/childteeth5.png" title="C11" alt = "C11" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+			                                                            </ul>
+		                                                            </fieldset>
+                                                                </td>
+                                                                <td width="2%" align="left" valign="top" style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC" >C1</td>
+                                                                <td width="2%" align="right" valign="top"  style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;" >C2</td>
+                                                                <td width="49%" align="left"  style="padding:5px 5px 5px 40px; border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC">
+                                                                    <fieldset>
+		                                                                <ul class="checklist">
+			                                                                <li style="margin-right:25px">
+					                                                            <input name="chk_38" value="C21" type="checkbox" id="chk_38"/>
+					                                                            <label for="chk_38"> <img src="images/teeth/childteeth6.png" title="C21" alt = "C21" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_39" value="C22" type="checkbox" id="chk_39"/>
+					                                                            <label for="chk_39"><img src="images/teeth/childteeth7.png" title="C22" alt = "C22" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_40" value="C23" type="checkbox" id="chk_40" />
+					                                                            <label for="chk_40"><img src="images/teeth/childteeth8.png" title="C23" alt = "C23" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_41" value="C24" type="checkbox" id="chk_41"/>
+					                                                            <label for="chk_41"><img src="images/teeth/childteeth9.png" title="C24" alt = "C24" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_42" value="C25" type="checkbox" id="chk_42"/>
+					                                                            <label for="chk_42"><img src="images/teeth/childteeth10.png" title="C25" alt = "C25" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+			                                                            </ul>
+		                                                            </fieldset>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="left"  style="padding:5px 5px 5px 40px; border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-left:1px solid #CCCCCC">
+                                                                    <fieldset>
+		                                                                <ul class="checklist">
+			                                                                <li style="margin-right:25px">
+				                                                                <input name="chk_43" value="C45" type="checkbox" id="chk_43"/>
+				                                                                <label for="chk_43"><img src="images/teeth/childteeth11.png"  title="C45" alt = "C45" /></label>
+				                                                                <a class="checkbox-select" href="#">Select</a>
+				                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+				                                                                <input name="chk_44" value="C44" type="checkbox" id="chk_44"/>
+				                                                                <label for="chk_44"><img src="images/teeth/childteeth12.png" title="C44" alt = "C44" /></label>
+				                                                                <a class="checkbox-select" href="#">Select</a>
+				                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+			                                                                <li style="margin-right:25px">
+					                                                            <input name="chk_45" value="C43" type="checkbox" id="chk_45" />
+					                                                            <label for="chk_45"><img src="images/teeth/childteeth13.png" title="C43" alt = "C43" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+				                                                            <li style="margin-right:25px">
+					                                                            <input name="chk_46" value="C42" type="checkbox" id="chk_46"/>
+					                                                            <label for="chk_46"><img src="images/teeth/childteeth14.png" title="C42" alt = "C42" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+                    	                                                    <li style="margin-right:25px">
+					                                                            <input name="chk_47" value="C41" type="checkbox" id="chk_47"/>
+					                                                            <label for="chk_47"><img src="images/teeth/childteeth15.png" title="C41" alt = "C41" /></label>
+					                                                            <a class="checkbox-select" href="#">Select</a>
+					                                                            <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                            </li>
+			                                                                </ul>
+		                                                                </fieldset>
+                                                                </td>
+                                                                <td width="2%" align="left" valign="top" style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC"  >C4</td>
+                                                                <td width="2%" align="right" valign="top" style="border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;" >C3</td>
+                                                                <td align="left" valign="top"  style="padding:5px 5px 5px 40px; border-top:1px solid #CCCCCC ;border-bottom:1px solid #CCCCCC ;border-right:1px solid #CCCCCC">
+                                                                    <fieldset>
+		                                                                <ul class="checklist">
+				                                                                <li style="margin-right:25px">
+					                                                                <input name="chk_48" value="C31" type="checkbox" id="chk_48"/>
+					                                                                <label for="chk_48"><img src="images/teeth/childteeth16.png" title="C31" alt = "C31" /></label>
+					                                                                <a class="checkbox-select" href="#">Select</a>
+					                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                                </li>
+				                                                                <li style="margin-right:25px">
+					                                                                <input name="chk_49" value="C32" type="checkbox" id="chk_49"/>
+					                                                                <label for="chk_49"><img src="images/teeth/childteeth17.png" title="C32" alt = "C32" /></label>
+					                                                                <a class="checkbox-select" href="#">Select</a>
+					                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                                </li>
+				                                                                <li style="margin-right:25px">
+					                                                                <input name="chk_50" value="C33" type="checkbox" id="chk_50"/>
+					                                                                <label for="chk_50"><img src="images/teeth/childteeth18.png" title="C33" alt = "C33" /></label>
+					                                                                <a class="checkbox-select" href="#">Select</a>
+					                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                                </li>
+				                                                                <li style="margin-right:25px">
+					                                                                <input name="chk_51" value="C34" type="checkbox" id="chk_51"/>
+					                                                                <label for="chk_51"><img src="images/teeth/childteeth19.png" title="C34" alt = "C34" /></label>
+					                                                                <a class="checkbox-select" href="#">Select</a>
+					                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                                </li>
+                                                                                    <li style="margin-right:25px">
+					                                                                <input name="chk_52" value="C35" type="checkbox" id="chk_52"/>
+					                                                                <label for="chk_52"><img src="images/teeth/childteeth20.png" title="C35" alt = "C35" /></label>
+					                                                                <a class="checkbox-select" href="#">Select</a>
+					                                                                <a class="checkbox-deselect" href="#">Cancel</a>				
+                                                                                </li>
+			                                                                </ul>
+		                                                            </fieldset>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+                                                </td>
+                                            </tr> 
+                                            
+                                     
+
+                                            <%-- Child Teeth Chart End --%>
+                                  
+                                            <tr>
+                                                <td height="40" align="center" valign="middle">
+                                                    <input name="btn_save" id = "btn_save" type="submit" class="btn_01" value="OK" />
+                                                    <input name="btn_cancel" id = "btn_cancel" type="submit" class="btn_01" value="Cancel" />
+                                                </td>
+                                            </tr>
+                                        </table>
+			                        </div>
+		                        </div>
+	                        </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>    
+        </div>
+    </form>
+</body>
+</html>
